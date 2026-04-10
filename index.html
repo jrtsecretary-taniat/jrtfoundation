@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JRT Foundation | Safe Money Matters</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #1a3a6b;
+      --dark-navy: #0f2447;
+      --gold: #c9972a;
+      --light-gold: #f0c040;
+      --white: #ffffff;
+      --light-gray: #f5f7fa;
+      --text-gray: #555;
+      --text-dark: #222;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text-dark);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--dark-navy);
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-logo-icon {
+      width: 44px;
+      height: 44px;
+    }
+    .nav-brand {
+      color: var(--white);
+      font-family: Georgia, serif;
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .nav-brand span {
+      display: block;
+      color: var(--light-gold);
+      font-size: 11px;
+      font-family: Arial, sans-serif;
+      letter-spacing: 2px;
+      font-weight: normal;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--light-gold); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--dark-navy) 0%, var(--navy) 60%, #1e4d8c 100%);
+      color: var(--white);
+      padding: 90px 40px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(240,192,64,0.07);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 250px; height: 250px;
+      border-radius: 50%;
+      background: rgba(240,192,64,0.05);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(240,192,64,0.15);
+      border: 1px solid var(--light-gold);
+      color: var(--light-gold);
+      font-size: 12px;
+      letter-spacing: 2px;
+      padding: 6px 18px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: 48px;
+      font-weight: bold;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero h1 span { color: var(--light-gold); }
+    .hero p {
+      font-size: 20px;
+      color: rgba(255,255,255,0.85);
+      max-width: 580px;
+      margin: 0 auto 36px;
+    }
+    .hero-btn {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--white);
+      padding: 16px 40px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      transition: background 0.2s;
+    }
+    .hero-btn:hover { background: var(--light-gold); color: var(--dark-navy); }
+
+    /* ── MISSION ── */
+    .mission {
+      background: var(--white);
+      padding: 70px 40px;
+      text-align: center;
+    }
+    .mission h2 {
+      font-family: Georgia, serif;
+      font-size: 32px;
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+    .gold-line {
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+      margin: 0 auto 24px;
+      border-radius: 2px;
+    }
+    .mission p {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 18px;
+      color: var(--text-gray);
+      line-height: 1.8;
+    }
+
+    /* ── STAT BANNER ── */
+    .stat-banner {
+      background: var(--navy);
+      color: var(--white);
+      padding: 50px 40px;
+      text-align: center;
+    }
+    .stat-banner h3 {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      color: var(--light-gold);
+      margin-bottom: 10px;
+    }
+    .stat-banner p {
+      font-size: 17px;
+      color: rgba(255,255,255,0.85);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .stat-number {
+      font-size: 52px;
+      font-weight: bold;
+      color: var(--light-gold);
+      font-family: Georgia, serif;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    /* ── TOPICS ── */
+    .topics {
+      background: var(--light-gray);
+      padding: 70px 40px;
+      text-align: center;
+    }
+    .topics h2 {
+      font-family: Georgia, serif;
+      font-size: 32px;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .topics .subtitle {
+      color: var(--text-gray);
+      font-size: 17px;
+      margin-bottom: 48px;
+    }
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .topic-card {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 36px 28px;
+      text-align: left;
+      border-top: 4px solid var(--gold);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .topic-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+    .topic-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .topic-card h3 {
+      font-family: Georgia, serif;
+      font-size: 19px;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .topic-card p {
+      font-size: 15px;
+      color: var(--text-gray);
+      line-height: 1.6;
+    }
+
+    /* ── FREE PLEDGE ── */
+    .free-pledge {
+      background: var(--white);
+      padding: 70px 40px;
+      text-align: center;
+    }
+    .free-pledge h2 {
+      font-family: Georgia, serif;
+      font-size: 32px;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+    .pledge-list {
+      list-style: none;
+      max-width: 560px;
+      margin: 28px auto 0;
+      text-align: left;
+    }
+    .pledge-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 17px;
+      color: var(--text-gray);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .pledge-list li:last-child { border-bottom: none; }
+    .pledge-check {
+      color: var(--gold);
+      font-size: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── CONNECT ── */
+    .connect {
+      background: var(--light-gray);
+      padding: 70px 40px;
+      text-align: center;
+    }
+    .connect h2 {
+      font-family: Georgia, serif;
+      font-size: 32px;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .connect p {
+      color: var(--text-gray);
+      font-size: 17px;
+      margin-bottom: 36px;
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      transition: opacity 0.2s;
+    }
+    .social-btn:hover { opacity: 0.85; }
+    .social-btn.instagram {
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      color: white;
+    }
+    .social-btn.facebook {
+      background: #1877f2;
+      color: white;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark-navy);
+      color: rgba(255,255,255,0.65);
+      padding: 40px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    footer strong {
+      color: var(--light-gold);
+      display: block;
+      font-size: 15px;
+      margin-bottom: 10px;
+      font-family: Georgia, serif;
+    }
+    footer p { max-width: 680px; margin: 0 auto 8px; }
+    .footer-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      margin: 18px auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <svg class="nav-logo-icon" viewBox="0 0 80 90" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sg" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#3a6abf"/>
+            <stop offset="100%" style="stop-color:#1a3a6b"/>
+          </linearGradient>
+        </defs>
+        <path d="M 10 8 L 70 8 L 70 55 Q 70 80 40 90 Q 10 80 10 55 Z" fill="url(#sg)"/>
+        <path d="M 10 8 L 70 8 L 70 55 Q 70 80 40 90 Q 10 80 10 55 Z" fill="none" stroke="#f0c040" stroke-width="2.5"/>
+        <rect x="22" y="36" width="16" height="22" rx="1.5" fill="white" opacity="0.95"/>
+        <rect x="40" y="36" width="16" height="22" rx="1.5" fill="white" opacity="0.85"/>
+        <line x1="39" y1="36" x2="39" y2="58" stroke="#f0c040" stroke-width="2"/>
+        <line x1="25" y1="42" x2="36" y2="42" stroke="#1a3a6b" stroke-width="1.2" opacity="0.5"/>
+        <line x1="25" y1="47" x2="36" y2="47" stroke="#1a3a6b" stroke-width="1.2" opacity="0.5"/>
+        <line x1="25" y1="52" x2="36" y2="52" stroke="#1a3a6b" stroke-width="1.2" opacity="0.5"/>
+        <line x1="42" y1="42" x2="53" y2="42" stroke="#1a3a6b" stroke-width="1.2" opacity="0.4"/>
+        <line x1="42" y1="47" x2="53" y2="47" stroke="#1a3a6b" stroke-width="1.2" opacity="0.4"/>
+        <line x1="42" y1="52" x2="53" y2="52" stroke="#1a3a6b" stroke-width="1.2" opacity="0.4"/>
+        <polygon points="40,2 43,10 52,10 45,15 47,23 40,18 33,23 35,15 28,10 37,10" fill="#f0c040"/>
+      </svg>
+      <div class="nav-brand">
+        JRT Foundation
+        <span>SAFE MONEY MATTERS</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#mission">Our Mission</a></li>
+      <li><a href="#topics">Topics</a></li>
+      <li><a href="#pledge">Our Promise</a></li>
+      <li><a href="#connect">Find Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">501(c)(3) Nonprofit • Free Educational Resources</div>
+    <h1>Protecting Seniors Through <span>Financial Clarity</span></h1>
+    <p>Free, trusted educational content to help older adults recognize scams, understand their finances, and stay protected.</p>
+    <a href="#topics" class="hero-btn">Explore Free Resources</a>
+  </section>
+
+  <!-- MISSION -->
+  <section class="mission" id="mission">
+    <h2>Our Mission</h2>
+    <div class="gold-line"></div>
+    <p>JRT Foundation is a 501(c)(3) nonprofit dedicated to advancing public education in financial literacy and fraud prevention — with a particular focus on older adults and seniors. We research, develop, and publish free educational materials to help individuals recognize financial risks, understand basic financial concepts, and protect themselves from exploitation.</p>
+  </section>
+
+  <!-- STAT BANNER -->
+  <section class="stat-banner">
+    <h3>Why This Work Matters</h3>
+    <span class="stat-number">$3.4B+</span>
+    <p>Lost by older Americans to financial fraud each year — and that's only what gets reported. Financial literacy is one of the most powerful tools for prevention.</p>
+  </section>
+
+  <!-- TOPICS -->
+  <section class="topics" id="topics">
+    <h2>What We Cover</h2>
+    <p class="subtitle">All content is free, publicly accessible, and educational in nature.</p>
+    <div class="topics-grid">
+      <div class="topic-card">
+        <span class="topic-icon">📊</span>
+        <h3>Retirement Planning Basics</h3>
+        <p>Fundamental concepts around retirement savings, fixed income, and conservative financial management — explained in plain language.</p>
+      </div>
+      <div class="topic-card">
+        <span class="topic-icon">🚨</span>
+        <h3>Fraud Schemes Targeting Seniors</h3>
+        <p>In-depth education on the most common scams targeting older adults — from fake IRS calls to investment fraud and Medicare scams.</p>
+      </div>
+      <div class="topic-card">
+        <span class="topic-icon">🔍</span>
+        <h3>Scam Warning Signs</h3>
+        <p>How to spot red flags before it's too late. We break down the tactics scammers use and how to protect yourself and your family.</p>
+      </div>
+      <div class="topic-card">
+        <span class="topic-icon">🛡️</span>
+        <h3>Consumer Protection Resources</h3>
+        <p>Where to report fraud, how to file complaints, and which agencies can help — clearly explained and easy to access.</p>
+      </div>
+      <div class="topic-card">
+        <span class="topic-icon">⚖️</span>
+        <h3>Risk Awareness</h3>
+        <p>Understanding financial risk in plain terms — helping individuals make more informed decisions without the jargon.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE PLEDGE -->
+  <section class="free-pledge" id="pledge">
+    <h2>Our Promise to You</h2>
+    <div class="gold-line"></div>
+    <p style="color: var(--text-gray); max-width: 580px; margin: 0 auto;">JRT Foundation operates with complete transparency. Here is what we will never do:</p>
+    <ul class="pledge-list">
+      <li><span class="pledge-check">✦</span> We do not provide individualized financial, tax, legal, or investment advice</li>
+      <li><span class="pledge-check">✦</span> We do not manage or supervise assets for anyone</li>
+      <li><span class="pledge-check">✦</span> We do not endorse specific securities, products, or financial institutions</li>
+      <li><span class="pledge-check">✦</span> We do not receive commissions, referral fees, or advertising revenue</li>
+      <li><span class="pledge-check">✦</span> We do not charge for any of our educational materials — ever</li>
+    </ul>
+  </section>
+
+  <!-- CONNECT -->
+  <section class="connect" id="connect">
+    <h2>Find Us Online</h2>
+    <p>Follow us for free educational content, scam alerts, and financial literacy tips — published regularly.</p>
+    <div class="social-links">
+      <a href="https://www.instagram.com/safemoneymatters" target="_blank" class="social-btn instagram">
+        📷 @SafeMoneyMatters on Instagram
+      </a>
+      <a href="#" class="social-btn facebook">
+        👍 JRT Foundation on Facebook
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <strong>JRT Foundation</strong>
+    <p>JRT Foundation is recognized as a tax-exempt organization under Section 501(c)(3) of the Internal Revenue Code. All educational content is informational in nature and is not intended as individualized financial, legal, tax, or investment advice.</p>
+    <div class="footer-divider"></div>
+    <p>© 2026 JRT Foundation. All rights reserved. | <em>Safe Money Matters</em></p>
+  </footer>
+
+</body>
+</html>
